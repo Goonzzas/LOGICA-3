@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const cors = require('cors');
 
 const app = express();
@@ -136,8 +137,10 @@ app.post('/api/suggest', (req, res) => {
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/frontend', express.static(path.join(__dirname, 'frontend')));
 
+// Read the page explicitly so Vercel includes it in the Express function bundle.
+const mainPage = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    res.type('html').send(mainPage);
 });
 
 if (require.main === module) {
