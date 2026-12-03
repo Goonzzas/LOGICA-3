@@ -133,14 +133,11 @@ app.post('/api/suggest', (req, res) => {
     res.json({ query: cleanQuery, suggestions: results.slice(0, top_k) });
 });
 
-// `frontend/index.html` es la fuente de la interfaz; así Vercel y npm start
-// sirven la misma versión que se edita en el repositorio.
-const frontendDir = path.join(__dirname, 'frontend');
-app.use(express.static(frontendDir));
-app.use('/frontend', express.static(frontendDir));
+// Servir la interfaz oficial desde `public` en local y en Vercel.
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Read the page explicitly so Vercel includes it in the Express function bundle.
-const mainPage = fs.readFileSync(path.join(frontendDir, 'index.html'), 'utf8');
+const mainPage = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
 app.get('*', (req, res) => {
     res.type('html').send(mainPage);
 });

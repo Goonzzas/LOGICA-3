@@ -2,10 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "index.js": {
-      "includeFiles": "{public/**,frontend/**,backend/*.json}"
+      "includeFiles": "{public/**,backend/*.json}"
     },
     "api/*.js": {
-      "includeFiles": "{public/**,frontend/**,backend/*.json}",
+      "includeFiles": "{public/**,backend/*.json}",
       "maxDuration": 30
     }
   }
