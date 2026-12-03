@@ -588,39 +588,14 @@
     <!-- ENCABEZADO -->
     <header class="carbon-rule pb-5">
       <div class="flex flex-col gap-2">
-        <span class="carbon-kicker">Algoritmos para Datos Masivos · Opción A · Programación Dinámica</span>
-        <h1 class="carbon-display">Teclado Predictivo y <strong>Corrector Ortográfico DP</strong></h1>
+        <span class="carbon-kicker"></span>
+        <h1 class="carbon-display">Teclado Predictivo y Corrector Ortográfico
         <p class="m-0 text-[var(--on-surface-variant)] max-w-[70ch]">
-          Comparador léxico y corrector en español implementado con código propio de Distancia de Levenshtein, Subsecuencia Común Más Larga (LCS), Needleman–Wunsch y Smith–Waterman, con trazabilidad matricial interactiva, suite de verificación y análisis de complejidad.
+         Texto predictivo y corrector de ortografia 
         </p>
       </div>
 
-      <!-- KPI STRIP -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
-        <div class="kpi-tile is-primary tool-card-wrap">
-          <span class="carbon-kicker">Diccionario español</span>
-          <span id="kpi-dict-count" class="kpi-value">0</span>
-          <span id="kpi-dict-sub" class="text-xs text-[var(--on-surface-variant)]">Palabras base + personalizadas</span>
-        </div>
-        <div class="kpi-tile tool-card-wrap">
-          <span class="carbon-kicker">Autocompletados aplicados</span>
-          <span id="kpi-accepted-count" class="kpi-value">0</span>
-          <span class="text-xs text-[var(--on-surface-variant)]">Incrementan frecuencia de uso</span>
-        </div>
-        <div class="kpi-tile tool-card-wrap">
-          <span class="carbon-kicker">Traza activa (DP)</span>
-          <span id="kpi-trace-result" class="kpi-value">d = —</span>
-          <span id="kpi-trace-pair" class="text-xs font-mono text-[var(--on-surface-variant)] truncate">—</span>
-        </div>
-        <div class="kpi-tile is-success tool-card-wrap">
-          <span class="carbon-kicker">Casos obligatorios UdeA</span>
-          <span id="kpi-verify-status" class="kpi-value">4 / 4</span>
-          <span class="text-xs text-[var(--on-surface-variant)]">Verificación automática activa</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- SECCIÓN 1: TECLADO PREDICTIVO Y CORRECTOR EN VIVO -->
+       <!-- SECCIÓN 1: TECLADO PREDICTIVO Y CORRECTOR EN VIVO -->
     <section aria-labelledby="sec-keyboard-title" class="flex flex-col gap-4">
       <div class="flex flex-wrap items-end justify-between gap-3 carbon-rule pb-2">
         <div>
@@ -664,17 +639,6 @@
                 <span id="active-word-info" class="text-[var(--on-surface-variant)]"></span>
               </div>
             </div>
-
-            <div class="flex flex-col gap-1 pt-2 carbon-rule-top">
-              <span class="carbon-kicker">Ejemplos rápidos de error ortográfico y predicción:</span>
-              <div class="flex flex-wrap gap-2 mt-1">
-                <button type="button" class="carbon-btn carbon-btn-ghost text-xs min-h-[36px]" onclick="loadEditorPreset(0)">«algortmo de progrmacion»</button>
-                <button type="button" class="carbon-btn carbon-btn-ghost text-xs min-h-[36px]" onclick="loadEditorPreset(1)">«univrsidad y bibloteca»</button>
-                <button type="button" class="carbon-btn carbon-btn-ghost text-xs min-h-[36px]" onclick="loadEditorPreset(2)">«inteligencia computacional» (prefijo)</button>
-                <button type="button" class="carbon-btn carbon-btn-ghost text-xs min-h-[36px]" onclick="loadEditorPreset(3)">«eksamen de ingenria»</button>
-              </div>
-            </div>
-          </div>
 
           <!-- Teclado Táctil Español con barra predictiva -->
           <div id="virtual-keyboard-panel" class="carbon-layer flex flex-col gap-2">
@@ -727,6 +691,31 @@
         </div>
       </div>
     </section>
+      
+      <!-- KPI STRIP -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="kpi-tile is-primary tool-card-wrap">
+          <span class="carbon-kicker">Diccionario español</span>
+          <span id="kpi-dict-count" class="kpi-value">0</span>
+          <span id="kpi-dict-sub" class="text-xs text-[var(--on-surface-variant)]">Palabras base + personalizadas</span>
+        </div>
+        <div class="kpi-tile tool-card-wrap">
+          <span class="carbon-kicker">Autocompletados aplicados</span>
+          <span id="kpi-accepted-count" class="kpi-value">0</span>
+          <span class="text-xs text-[var(--on-surface-variant)]">Incrementan frecuencia de uso</span>
+        </div>
+        <div class="kpi-tile tool-card-wrap">
+          <span class="carbon-kicker">Traza activa (DP)</span>
+          <span id="kpi-trace-result" class="kpi-value">d = —</span>
+          <span id="kpi-trace-pair" class="text-xs font-mono text-[var(--on-surface-variant)] truncate">—</span>
+        </div>
+        <div class="kpi-tile is-success tool-card-wrap">
+          <span class="carbon-kicker">Casos obligatorios UdeA</span>
+          <span id="kpi-verify-status" class="kpi-value">4 / 4</span>
+          <span class="text-xs text-[var(--on-surface-variant)]">Verificación automática activa</span>
+        </div>
+      </div>
+    </header>
 
     <!-- SECCIÓN 2: TABS DE ANÁLISIS, VERIFICACIÓN Y EFICIENCIA -->
     <section aria-label="Paneles de análisis de programación dinámica" class="flex flex-col gap-4 mt-2">
