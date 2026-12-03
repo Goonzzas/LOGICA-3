@@ -595,10 +595,6 @@
        <!-- SECCIÓN 1: TECLADO PREDICTIVO Y CORRECTOR EN VIVO -->
     <section aria-labelledby="sec-keyboard-title" class="flex flex-col gap-4">
       <div class="flex flex-wrap items-end justify-between gap-3 carbon-rule pb-2">
-        <div>
-          <span class="carbon-kicker">Módulo interactivo en tiempo real</span>
-          <h2 id="sec-keyboard-title" class="carbon-h2">Teclado predictivo y <strong>corrector ortográfico</strong></h2>
-        </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" class="carbon-btn carbon-btn-ghost" onclick="toggleVirtualKeyboard()">
             <i data-lucide="keyboard" class="w-4 h-4" aria-hidden="true"></i>
@@ -658,7 +654,6 @@
         <!-- Panel de Sugerencias Ordenadas por DP + Frecuencia -->
         <div class="md:col-span-5 carbon-layer flex flex-col gap-3">
           <div class="flex flex-col gap-1 carbon-rule pb-2">
-            <span class="carbon-kicker">Motor de ranking léxicox</span>
             <h3 class="carbon-h3">Sugerencias y correcciones</h3>
           </div>
 
@@ -904,8 +899,7 @@
         <div class="carbon-layer flex flex-col gap-4">
           <div class="flex flex-wrap items-end justify-between gap-3 carbon-rule pb-2">
             <div>
-              <span class="carbon-kicker">Suite automatizada de pruebas · Sección 5 de la guía UdeA</span>
-              <h2 class="carbon-h2">Verificación de los <strong>4 casos obligatorios</strong></h2>
+              <h2 class="carbon-h2">Verificación de los 4 casos propuestos</h2>
             </div>
             <button type="button" class="carbon-btn carbon-btn-primary" onclick="runCourseVerificationSuite()">
               <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
@@ -981,7 +975,7 @@
             <div class="md:col-span-3">
               <label for="bench-scale-select" class="field-label">Escala del eje Y (llamadas)</label>
               <select id="bench-scale-select" class="carbon-select" onchange="renderBenchmarkCharts()">
-                <option value="logarithmic" selected>Logarítmica (recomendada)</option>
+                <option value="logarithmic" selected>Logarítmica</option>
                 <option value="linear">Lineal</option>
               </select>
             </div>
