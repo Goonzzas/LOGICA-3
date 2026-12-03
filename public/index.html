@@ -110,6 +110,8 @@
     }
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
+    /* Estos controles no deben depender de que cargue Tailwind desde CDN. */
+    .hidden { display: none !important; }
 
     .page-grid {
       display: grid;
