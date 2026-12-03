@@ -2092,6 +2092,9 @@
     /* =========================================================================
        5. TECLADO PREDICTIVO Y RANKING EN ESPAÑOL
        ========================================================================= */
+    let suggestionRequestId = 0;
+    let backendDictionaryCount = null;
+
     function getActiveWordContext(text, caretPos) {
       const pos = typeof caretPos === `number` ? caretPos : text.length;
       const before = text.slice(0, pos);
@@ -2176,6 +2179,60 @@
       return candidates.slice(0, 8);
     }
 
+    async function computeFullDictionarySuggestions(rawQuery, rankMode, maxDist) {
+      const query = rawQuery.trim().toLowerCase();
+      const response = await fetch(`/api/suggest`, {
+        method: `POST`,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: query, top_k: 50 })
+      });
+      if (!response.ok) throw new Error(`El servidor de sugerencias respondió ${response.status}`);
+
+      const data = await response.json();
+      const queryFold = stripAccents(query);
+      const candidates = (data.suggestions || []).map(function (item) {
+        const word = item.word;
+        const target = word.toLowerCase();
+        const targetFold = stripAccents(target);
+        const dExact = item.distance;
+        const dFold = levenshteinFast(queryFold, targetFold);
+        const lcsLen = lcsFastLength(query, target);
+        const isPrefix = query.length >= 2 && targetFold.startsWith(queryFold);
+        const lcsRatio = (2 * lcsLen) / Math.max(query.length + target.length, 1);
+        const prefixDiscount = isPrefix ? (14 - Math.min(target.length - query.length, 10) * 0.6) : 0;
+        const freq = item.freq || 1;
+        return {
+          word: word,
+          freq: freq,
+          dExact: dExact,
+          dFold: dFold,
+          lcsLen: lcsLen,
+          lcsRatio: lcsRatio,
+          isPrefix: isPrefix,
+          kind: dExact === 0 ? `Exacta` : (isPrefix ? `Prefijo` : (dFold === 0 ? `Tilde` : `Corrección DP`)),
+          balancedScore: (dExact * 8) - prefixDiscount - (Math.log10(freq + 1) * 2.8) - (lcsRatio * 3)
+        };
+      }).filter(function (item) {
+        return item.dExact <= maxDist || item.isPrefix;
+      });
+
+      candidates.sort(function (a, b) {
+        if (a.dExact === 0 && b.dExact !== 0) return -1;
+        if (b.dExact === 0 && a.dExact !== 0) return 1;
+        if (rankMode === `levenshtein`) {
+          if (a.dExact !== b.dExact) return a.dExact - b.dExact;
+          return b.freq - a.freq;
+        }
+        if (rankMode === `lcs`) {
+          if (Math.abs(b.lcsRatio - a.lcsRatio) > 0.001) return b.lcsRatio - a.lcsRatio;
+          if (a.dExact !== b.dExact) return a.dExact - b.dExact;
+          return b.freq - a.freq;
+        }
+        return a.balancedScore - b.balancedScore;
+      });
+      return candidates.slice(0, 8);
+    }
+
     function handleEditorInput() {
       const editor = document.getElementById(`editor-input`);
       if (!editor) return;
@@ -2184,7 +2241,8 @@
       persistState();
     }
 
-    function updateSuggestions() {
+    async function updateSuggestions() {
+      const requestId = ++suggestionRequestId;
       const editor = document.getElementById(`editor-input`);
       const listEl = document.getElementById(`suggestions-list`);
       const vkBar = document.getElementById(`vk-top-bar`);
@@ -2210,7 +2268,18 @@
 
       const rankMode = rankEl ? rankEl.value : `balanced`;
       const maxDist = maxDistEl ? parseInt(maxDistEl.value, 10) : 3;
-      const suggestions = computeWordSuggestions(ctx.word, rankMode, maxDist);
+      infoEl.textContent = `Buscando «${ctx.word}» en el diccionario completo…`;
+      listEl.innerHTML = `<div class="carbon-notice">Consultando las palabras del diccionario…</div>`;
+      let suggestions;
+      try {
+        await new Promise(function (resolve) { setTimeout(resolve, 180); });
+        if (requestId !== suggestionRequestId) return;
+        suggestions = await computeFullDictionarySuggestions(ctx.word, rankMode, maxDist);
+      } catch (error) {
+        // Mantiene el corrector disponible si el servidor no está accesible.
+        suggestions = computeWordSuggestions(ctx.word, rankMode, maxDist);
+      }
+      if (requestId !== suggestionRequestId) return;
 
       if (suggestions.length > 0 && suggestions[0].dExact === 0) {
         infoEl.textContent = `Palabra válida en el diccionario`;
@@ -3355,8 +3424,10 @@
       const kTraceRes = document.getElementById(`kpi-trace-result`);
       const kTracePair = document.getElementById(`kpi-trace-pair`);
 
-      if (kDict) kDict.textContent = String(dict.length);
-      if (kDictSub) kDictSub.textContent = `${dict.length - appState.customWords.length} base + ${appState.customWords.length} agregadas`;
+      if (kDict) kDict.textContent = String(backendDictionaryCount || dict.length);
+      if (kDictSub) kDictSub.textContent = backendDictionaryCount
+        ? `Palabras disponibles en el diccionario completo`
+        : `${dict.length - appState.customWords.length} base + ${appState.customWords.length} agregadas`;
       if (kAcc) kAcc.textContent = String(appState.acceptedCount);
 
       const comp = appState.trace.computed;
@@ -3446,7 +3517,9 @@
         const res = await fetch('/api/health');
         if (res.ok) {
           const data = await res.json();
+          backendDictionaryCount = data.vocab_size;
           console.log('✅ Backend API Conectado:', data);
+          updateKpiStrip();
           const badge = document.getElementById('backend-status-badge');
           if (badge) {
             badge.textContent = `🟢 Backend: ${data.engine} (${data.vocab_size} palabras)`;
