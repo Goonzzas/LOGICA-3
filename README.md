@@ -2,7 +2,7 @@
 
 | Datos académicos |  |
 | --- | --- |
-| Asignatura | Algoritmos para Datos Masivos, Universidad de Antioquia (UdeA) |
+| Asignatura | LOGICA 3|
 | Tema | Programación dinámica y comparación de secuencias |
 | Docente | ORTIZ GARCIA RONALD AKERMAN |
 | Integrantes | [Nombres del equipo] |
