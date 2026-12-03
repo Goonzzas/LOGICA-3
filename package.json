@@ -1,0 +1,25 @@
+{
+  "name": "proyecto-teclado-predictivo-dp-v4",
+  "version": "4.0.0",
+  "description": "Mini-proyecto Algoritmos para Datos Masivos (UdeA) \u2014 Teclado Predictivo y Corrector Ortogr\u00e1fico DP v4.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "python": "cd backend && python main.py"
+  },
+  "keywords": [
+    "dp",
+    "levenshtein",
+    "dynamic-programming",
+    "udea",
+    "autocompletado"
+  ],
+  "author": "UdeA Student Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "an-array-of-spanish-words": "^1.0.1"
+  }
+}
