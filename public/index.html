@@ -1107,12 +1107,6 @@
         </div>
       </div>
     </section>
-
-    <!-- PIE DE PÁGINA -->
-    <footer class="carbon-rule-top pt-4 pb-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--on-surface-variant)]">
-      <span>Fuente académica: Universidad de Antioquia — Facultad de Ingeniería · Mini-proyecto Programación Dinámica (Opción A). Léxico inspirado en <em>an-array-of-spanish-words</em>.</span>
-      <span class="font-mono">Implementación propia en JavaScript · 0 librerías externas de alineamiento</span>
-    </footer>
   </div>
 
   <api-shim></api-shim>
@@ -2989,7 +2983,7 @@
       const banner = document.getElementById(`verify-summary-banner`);
       if (banner) {
         banner.className = `carbon-notice ${passedCount === 4 ? `is-success` : `is-error`}`;
-        banner.textContent = `Verificación automatizada completada: ${passedCount} de 4 casos obligatorios superados con algoritmos DP propios.`;
+        banner.textContent = `Casos de verificacion.`;
       }
       const kpiVerify = document.getElementById(`kpi-verify-status`);
       if (kpiVerify) kpiVerify.textContent = `${passedCount} / 4`;
