@@ -5,8 +5,7 @@
 | Asignatura | LOGICA 3|
 | Tema | Programación dinámica y comparación de secuencias |
 | Docente | ORTIZ GARCIA RONALD AKERMAN |
-| Integrantes  Juan Andres Gonzalez Garcia
-                 Alejandro Jaramillo Rios
+| Integrantes  Juan Andres Gonzalez Garcia - Alejandro Jaramillo Rios
 | Fecha de entrega | 3 de Diciembre de 2026 |
 
 ## Presentación
