@@ -903,7 +903,7 @@
             <div>
               <h2 class="carbon-h2">Verificación de los 4 casos propuestos</h2>
             </div>
-            <button type="button" class="carbon-btn carbon-btn-primary" onclick="runCourseVerificationSuite()">
+            <button type="button" class="carbon-btn carbon-btn-primary" onclick="runCourseVerificationFromButton(this)">
               <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
               <span>Ejecutar verificación</span>
             </button>
@@ -2869,6 +2869,38 @@
     /* =========================================================================
        8. SUITE DE VERIFICACIÓN AUTOMATIZADA (4 CASOS DEL CURSO + 12 PARES)
        ========================================================================= */
+    async function runCourseVerificationFromButton(button) {
+      if (!button || button.disabled) return;
+      const label = button.querySelector(`span`);
+      const banner = document.getElementById(`verify-summary-banner`);
+      button.disabled = true;
+      if (label) label.textContent = `Verificando…`;
+      if (banner) {
+        banner.className = `carbon-notice`;
+        banner.textContent = `Calculando los 4 casos de programación dinámica y los 12 pares de español…`;
+      }
+
+      // Deja que el navegador pinte el estado antes de hacer los cálculos.
+      await new Promise(function (resolve) { setTimeout(resolve, 40); });
+      const startedAt = performance.now();
+      try {
+        runCourseVerificationSuite();
+        if (banner) {
+          const elapsed = (performance.now() - startedAt).toFixed(1);
+          banner.textContent += ` Última ejecución: ${new Date().toLocaleTimeString(`es-CO`)} (${elapsed} ms).`;
+        }
+        if (label) label.textContent = `Ejecutar otra vez`;
+      } catch (error) {
+        if (banner) {
+          banner.className = `carbon-notice is-error`;
+          banner.textContent = `No se pudo completar la verificación: ${error.message}`;
+        }
+        if (label) label.textContent = `Reintentar verificación`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
     function runCourseVerificationSuite() {
       const cases = [
         {
