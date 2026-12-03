@@ -1,6 +1,5 @@
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
 const cors = require('cors');
 
 const app = express();
@@ -13,23 +12,18 @@ app.use(express.json());
 let spanishWordsList = [];
 let frequencyMap = new Map();
 
-const customDictionaryPath = path.join(__dirname, 'backend', 'dict_espanol.json');
-if (fs.existsSync(customDictionaryPath)) {
-    const customWords = JSON.parse(fs.readFileSync(customDictionaryPath, 'utf8'));
-    Object.entries(customWords).forEach(([word, freq]) => frequencyMap.set(word.toLowerCase(), freq));
-}
+const customWords = require('./backend/dict_espanol.json');
+Object.entries(customWords).forEach(([word, freq]) => frequencyMap.set(word.toLowerCase(), freq));
 
-const expandedDictionaryPath = path.join(__dirname, 'backend', 'palabras_espanol.json');
-if (fs.existsSync(expandedDictionaryPath)) {
-    const expandedWords = JSON.parse(fs.readFileSync(expandedDictionaryPath, 'utf8'));
-    expandedWords.forEach((word, idx) => {
-        const normalizedWord = word.toLowerCase();
-        if (!frequencyMap.has(normalizedWord)) {
-            frequencyMap.set(normalizedWord, Math.max(1, 100000 - idx));
-        }
-        spanishWordsList.push(normalizedWord);
-    });
-}
+// Static require ensures Vercel bundles the expanded dictionary with each API function.
+const expandedWords = require('./backend/palabras_espanol.json');
+expandedWords.forEach((word, idx) => {
+    const normalizedWord = word.toLowerCase();
+    if (!frequencyMap.has(normalizedWord)) {
+        frequencyMap.set(normalizedWord, Math.max(1, 100000 - idx));
+    }
+    spanishWordsList.push(normalizedWord);
+});
 
 // Conserva las palabras personalizadas aunque no estén en la lista descargada.
 const loadedWords = new Set(spanishWordsList);
@@ -146,12 +140,16 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-    console.log(`
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`
 =======================================================`);
-    console.log(`🚀 SERVIDOR NODE.JS INICIADO EXITOSAMENTE`);
-    console.log(`🌐 Aplicación Web Oficial: http://localhost:${PORT}`);
-    console.log(`📚 Vocabulario Activo: ${spanishWordsList.length} palabras`);
-    console.log(`=======================================================
+        console.log(`🚀 SERVIDOR NODE.JS INICIADO EXITOSAMENTE`);
+        console.log(`🌐 Aplicación Web Oficial: http://localhost:${PORT}`);
+        console.log(`📚 Vocabulario Activo: ${spanishWordsList.length} palabras`);
+        console.log(`=======================================================
 `);
-});
+    });
+}
+
+module.exports = app;
