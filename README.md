@@ -8,6 +8,10 @@
 | Integrantes | Juan Andres Gonzalez Garcia - Alejandro Jaramillo Rios
 | Fecha de entrega | 3 de Diciembre de 2026 |
 
+## Fuente de Datos reales Publicos
+
+El vocabulario ampliado proviene del proyecto [`words/an-array-of-spanish-words`](https://github.com/words/an-array-of-spanish-words) y se incluye en `backend/palabras_espanol.json`. Las palabras personalizadas y sus frecuencias están en `backend/dict_espanol.json`. Consulta [`backend/LICENSE-diccionario.txt`](backend/LICENSE-diccionario.txt) para la licencia y atribución del diccionario.
+
 ## Presentación
 
 Este proyecto implementa un teclado predictivo y corrector ortográfico para español. Cuando una persona escribe una palabra, el sistema compara esa entrada con un diccionario y propone palabras cercanas. La comparación principal usa la **Distancia de Levenshtein**, calculada mediante programación dinámica.
@@ -221,11 +225,6 @@ curl -X POST http://localhost:8000/api/dp \
   -H 'Content-Type: application/json' \
   -d '{"s1":"algortmo","s2":"algoritmo"}'
 ```
-
-## Diccionario y atribución
-
-El vocabulario ampliado proviene del proyecto [`words/an-array-of-spanish-words`](https://github.com/words/an-array-of-spanish-words) y se incluye en `backend/palabras_espanol.json`. Las palabras personalizadas y sus frecuencias están en `backend/dict_espanol.json`. Consulta [`backend/LICENSE-diccionario.txt`](backend/LICENSE-diccionario.txt) para la licencia y atribución del diccionario.
-
 ## Despliegue
 
 La configuración de Vercel está en `vercel.json`. Las funciones de `api/` dirigen las solicitudes a las rutas correspondientes del servidor Express definido en `index.js`; los archivos de `public/` constituyen la interfaz. La versión Python documentada arriba funciona como ejecución local alternativa para estudiar el algoritmo.
