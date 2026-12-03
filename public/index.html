@@ -2468,6 +2468,13 @@
             : { match: 0, mismatch: 1, ins: 1, del: 1 })));
       loadTraceValues(seqA, seqB, algo || `levenshtein`, costs, true);
       switchTab(`trace`);
+
+      // El panel de trazabilidad está debajo del teclado y las sugerencias.
+      // Desplazar hasta él hace visible el resultado del botón «Trazar».
+      requestAnimationFrame(function () {
+        const traceTabs = document.querySelector(`[role="tablist"]`);
+        if (traceTabs) traceTabs.scrollIntoView({ behavior: `smooth`, block: `start` });
+      });
     }
 
     function loadTraceValues(seqA, seqB, algo, costs, resetToFull) {
